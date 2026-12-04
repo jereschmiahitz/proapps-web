@@ -192,6 +192,9 @@ footer a:hover{color:var(--ink)}
 .gcard p{margin:0 0 10px;color:var(--muted);font-size:15px}
 .gcard small{color:var(--green-ink);font-weight:600;font-size:13px}
 
+.soon{display:inline-block;vertical-align:middle;margin-left:6px;background:#FEF3C7;color:#92400E;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;letter-spacing:0;line-height:1.5;white-space:nowrap}
+h2 .soon{font-size:14px;vertical-align:.35em}
+
 /* Page not found */
 .nf{min-height:80vh;display:grid;place-items:center;text-align:center}
 .nf .logo{justify-content:center;margin:0 0 28px}
