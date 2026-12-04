@@ -164,6 +164,34 @@ footer a:hover{color:var(--ink)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0 0 20px;color:var(--muted);font-size:16px;line-height:1.6}
 
+/* Guides */
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--green-ink);font-weight:600}
+.gmeta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.gmeta span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--muted)}
+.gsteps{padding-top:40px}
+.gsteps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:28px}
+.gstep{display:grid;grid-template-columns:1fr 290px;gap:48px;align-items:center;background:var(--bg);border-radius:28px;padding:36px 48px}
+.gstep .ph{width:290px}
+.gnum{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:18px;margin-bottom:14px}
+.gstep h2{font-size:30px;margin:0 0 10px}
+.gstep p{font-size:18px;color:var(--muted);line-height:1.6;margin:0;max-width:560px}
+.gstep p b,.gtip p b{color:var(--ink)}
+.gtip{margin-top:28px;border:1px solid #bfe7cd;background:var(--green-soft);border-radius:var(--radius);padding:20px 24px}
+.gtip>b{color:var(--green-ink)}
+.gtip p{margin:6px 0 0;font-size:16px;color:#26412f}
+.gnext{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.gnext h3{margin:0;width:100%;font-size:18px}
+.gnext a{color:var(--green-ink);font-weight:600}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gcard{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.gcard:hover{box-shadow:0 18px 40px -20px rgba(0,0,0,.25);transform:translateY(-2px)}
+.gcard img{width:100%;height:240px;object-fit:cover;object-position:top;background:var(--bg);border-bottom:1px solid var(--line)}
+.gcard div{padding:20px 22px 22px}
+.gcard h3{margin:0 0 6px;font-size:19px}
+.gcard p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.gcard small{color:var(--green-ink);font-weight:600;font-size:13px}
+
 /* Page not found */
 .nf{min-height:80vh;display:grid;place-items:center;text-align:center}
 .nf .logo{justify-content:center;margin:0 0 28px}
@@ -187,6 +215,9 @@ footer a:hover{color:var(--ink)}
   .tabs button small{display:none}
   .plans{grid-template-columns:repeat(2,1fr);gap:22px 16px}
   .grid{grid-template-columns:repeat(2,1fr)}
+  .gcards{grid-template-columns:repeat(2,1fr)}
+  .gstep{grid-template-columns:1fr 240px;gap:32px;padding:28px}
+  .gstep .ph{width:240px}
 }
 
 /* Phones */
@@ -221,6 +252,10 @@ footer a:hover{color:var(--ink)}
   .plans{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
   .addons{grid-template-columns:1fr}
+  .gcards{grid-template-columns:1fr}
+  .gstep{grid-template-columns:1fr;padding:24px;gap:22px}
+  .gstep .ph{width:230px;justify-self:center}
+  .gstep h2{font-size:24px}.gstep p{font-size:17px}
   .phead.center{text-align:left}
   .cmp th,.cmp td{padding:10px 10px}
   .phead{padding:36px 0 0}

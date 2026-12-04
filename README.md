@@ -39,7 +39,8 @@ One Pages project per site, connected to this repository:
 
 ## ProTrade pages
 
-`index.html` (home), `features.html` (`/features`), `pricing.html` (`/pricing`), `404.html`. Cloudflare Pages serves
+`index.html` (home), `features.html` (`/features`), `pricing.html` (`/pricing`), `guides/index.html` (`/guides/`) and one
+file per guide in `guides/` (`/guides/run-a-storm`…), `404.html`. Cloudflare Pages serves
 `features.html` at `/features`. The menu and footer are copied into each page: change them in every page.
 Prices and plan contents come from the app (its CLAUDE.md and `PLANS`); update every page when they change.
 
@@ -52,4 +53,5 @@ Prices and plan contents come from the app (its CLAUDE.md and `PLANS`); update e
   routes, analytics, inventory. The route map is hidden in the routes pictures (it needs MapTiler, which only
   answers the app's own address).
 - messages (phone) shows the chat list.
+- `img/guides/<guide>-<step>.webp`: one phone screenshot per guide step, taken by walking through the step in the demo.
 Take new ones whenever those app screens change.
