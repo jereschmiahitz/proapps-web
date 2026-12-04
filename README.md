@@ -37,7 +37,8 @@ One Pages project per site, connected to this repository:
 
 ## Where the ProTrade pictures come from
 
-`sites/protrade/img/` holds phone screenshots of the app's demo (`app.protrade.work/#demo`).
-home, estimate, jobs, money and snow are the app's own Welcome pictures (`public/welcome/` in the app repository);
-calendar, team, routes, portal and assistant were taken the same way (390px wide phone, saved 600px wide WebP).
+`sites/protrade/img/` holds screenshots of the app's demo (`app.protrade.work/#demo`):
+- phone screens (390px wide phone, saved 600px wide WebP): estimate and snow are the app's own Welcome pictures
+  (`public/welcome/` in the app repository); routes, portal and assistant were taken the same way.
+- computer screens `desk-*.webp` (1440 x 900 window, saved 1440 wide): home, money (Finances), calendar, team.
 Take new ones whenever those app screens change.
