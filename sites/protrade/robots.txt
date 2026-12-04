@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://protrade.work/sitemap.xml
