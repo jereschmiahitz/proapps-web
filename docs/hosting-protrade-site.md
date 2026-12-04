@@ -91,8 +91,10 @@ Have open: **dash.cloudflare.com** (same account as the app) and **Namecheap**.
 
 **If you use Private Email:** nothing to set up. **Don't turn on Cloudflare Email Routing**: it replaces the MX
 records with Cloudflare's, and Private Email would stop receiving mail (the two can't be used together).
-Once step C says **Active**, send a test email to your protrade.work address from another account, and reply
-to it from Private Email. Both should arrive. support@ keeps working if it's a mailbox or alias in Private Email.
+Your mail is info@protrade.work (a Private Email mailbox) with support@ as an alias that lands in it. Both stay
+exactly as they are: the alias lives inside Private Email, not in DNS, so moving the DNS doesn't touch it.
+Once step C says **Active**, send a test email to info@ and one to support@ from another account (both should
+arrive in the info@ inbox), then reply from Private Email to check sending works too.
 
 **If you used Namecheap Email Forwarding instead** (no mailbox), it stops once Cloudflare runs the DNS, so set the
 same thing up in Cloudflare (free):
