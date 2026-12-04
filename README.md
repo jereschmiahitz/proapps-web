@@ -23,6 +23,8 @@ plain HTML, CSS and a little JavaScript.
 
 ## Deploying (Cloudflare Pages, like the app)
 
+Step by step for protrade.work, incl. moving the domain's DNS to Cloudflare: [docs/hosting-protrade-site.md](docs/hosting-protrade-site.md).
+
 One Pages project per site, connected to this repository:
 
 | Setting | protrade.work |
@@ -35,10 +37,21 @@ One Pages project per site, connected to this repository:
 
 `sites/<name>/_headers` sets the security headers (only the site's own files may load) and caching.
 
+## ProTrade pages
+
+`index.html` (home), `features.html` (`/features`), `pricing.html` (`/pricing`), `guides/index.html` (`/guides/`) and one
+file per guide in `guides/` (`/guides/run-a-storm`…), `404.html`. Cloudflare Pages serves
+`features.html` at `/features`. The menu and footer are copied into each page: change them in every page.
+Prices and plan contents come from the app (its CLAUDE.md and `PLANS`); update every page when they change.
+
 ## Where the ProTrade pictures come from
 
 `sites/protrade/img/` holds screenshots of the app's demo (`app.protrade.work/#demo`):
 - phone screens (390px wide phone, saved 600px wide WebP): estimate and snow are the app's own Welcome pictures
   (`public/welcome/` in the app repository); routes, portal and assistant were taken the same way.
-- computer screens `desk-*.webp` (1440 x 900 window, saved 1440 wide): home, money (Finances), calendar, team.
+- computer screens `desk-*.webp` (1440 x 900 window, saved 1440 wide): home, money (Finances), calendar, team, leads,
+  routes, analytics, inventory. The route map is hidden in the routes pictures (it needs MapTiler, which only
+  answers the app's own address).
+- messages (phone) shows the chat list.
+- `img/guides/<guide>-<step>.webp`: one phone screenshot per guide step, taken by walking through the step in the demo.
 Take new ones whenever those app screens change.
