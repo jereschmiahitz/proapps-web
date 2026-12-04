@@ -11,8 +11,34 @@ Marketing websites for ProApps and its apps. One repository, one folder per site
 The ProTrade app itself lives in a separate repository and runs at app.protrade.work.
 These sites only link to it (Log in, Sign up).
 
-## Deploying
+## Trying a site on your computer
 
-Each site deploys on its own (planned: Cloudflare Pages, like the app). In the host, make one
-project per site and set its root folder to `sites/<name>/`. A change to one site's folder
-only rebuilds that site; a change to `shared/` rebuilds both.
+```
+sh scripts/build.sh protrade
+python3 -m http.server -d dist/protrade 8080   # then open http://localhost:8080
+```
+
+The build copies `sites/<name>/` and `shared/` (served at `/shared/`) into `dist/<name>/`. No npm, no frameworks:
+plain HTML, CSS and a little JavaScript.
+
+## Deploying (Cloudflare Pages, like the app)
+
+One Pages project per site, connected to this repository:
+
+| Setting | protrade.work |
+|---|---|
+| Production branch | `main` |
+| Build command | `sh scripts/build.sh protrade` |
+| Build output directory | `dist/protrade` |
+| Root directory | (leave empty: the repository root) |
+| Build watch paths | `sites/protrade/*`, `shared/*`, `scripts/*` |
+
+`sites/<name>/_headers` sets the security headers (only the site's own files may load) and caching.
+
+## Where the ProTrade pictures come from
+
+`sites/protrade/img/` holds screenshots of the app's demo (`app.protrade.work/#demo`):
+- phone screens (390px wide phone, saved 600px wide WebP): estimate and snow are the app's own Welcome pictures
+  (`public/welcome/` in the app repository); routes, portal and assistant were taken the same way.
+- computer screens `desk-*.webp` (1440 x 900 window, saved 1440 wide): home, money (Finances), calendar, team.
+Take new ones whenever those app screens change.
