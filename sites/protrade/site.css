@@ -150,6 +150,7 @@ footer a:hover{color:var(--ink)}
 .cmp thead .pop{background:var(--ink);color:#fff}
 .cmp .y{color:var(--green);font-weight:800}
 .cmp .n{color:#b4b4bf}
+.cmp-pick{display:none}
 .addons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
 .addon{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .addon h3{margin:0 0 4px;font-size:17px}
@@ -296,6 +297,16 @@ h2 .soon{font-size:14px;vertical-align:.35em}
   .gstep h2{font-size:24px}.gstep p{font-size:17px}
   .phead.center{text-align:left}
   .cmp th,.cmp td{padding:10px 10px}
+  .cmp-pick{display:flex;gap:4px;margin-top:28px;padding:4px;background:var(--bg);border-radius:99px;position:sticky;top:76px;z-index:3}
+  .cmp-pick button{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;padding:10px 4px;border-radius:99px;font-weight:600;font-size:15px;color:var(--muted);transition:background-color .16s ease,color .16s ease}
+  .cmp-pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .cmp-pick button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .cmp-pick+.cmp-wrap{margin-top:12px;overflow:visible}
+  .cmp-wrap.one .cmp{min-width:0}
+  .cmp-wrap.one thead{display:none}
+  .cmp-wrap.one tr>*:not(:first-child):not(.sel){display:none}
+  .cmp-wrap.one td.sel{width:38%;background:#fff}
+  .cmp-wrap.one th[scope=row]{position:static}
   .phead{padding:36px 0 0}
   .jump{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px;padding:4px 24px 28px;scrollbar-width:none}
   .jump a{white-space:nowrap}

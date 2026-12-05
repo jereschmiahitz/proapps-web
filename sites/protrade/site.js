@@ -60,4 +60,31 @@
       el.classList.add('rv'); io.observe(el);
     });
   }
+
+  // Pricing compare table on phones: pick one plan at a time.
+  var cw = document.querySelector('.cmp-wrap');
+  if (cw) {
+    var heads = cw.querySelectorAll('thead th');
+    var pick = document.createElement('div');
+    pick.className = 'cmp-pick';
+    pick.setAttribute('role', 'group');
+    pick.setAttribute('aria-label', 'Show plan');
+    var showCol = function (c) {
+      cw.querySelectorAll('tr').forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (cell, i) { cell.classList.toggle('sel', i === c); });
+      });
+      pick.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', i + 1 === c ? 'true' : 'false'); });
+    };
+    for (var h = 1; h < heads.length; h++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = heads[h].textContent;
+      b.addEventListener('click', (function (c) { return function () { showCol(c); }; })(h));
+      pick.appendChild(b);
+    }
+    cw.parentNode.insertBefore(pick, cw);
+    cw.classList.add('one');
+    var popI = Array.prototype.indexOf.call(heads, cw.querySelector('thead .pop'));
+    showCol(popI > 0 ? popI : 1);
+  }
 })();
