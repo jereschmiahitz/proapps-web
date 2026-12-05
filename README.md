@@ -24,18 +24,26 @@ plain HTML, CSS and a little JavaScript.
 ## Deploying (Cloudflare Pages, like the app)
 
 Step by step for protrade.work, incl. moving the domain's DNS to Cloudflare: [docs/hosting-protrade-site.md](docs/hosting-protrade-site.md).
+For proapps.work (incl. hello@proapps.work email forwarding): [docs/hosting-proapps-site.md](docs/hosting-proapps-site.md).
 
 One Pages project per site, connected to this repository:
 
-| Setting | protrade.work |
-|---|---|
-| Production branch | `main` |
-| Build command | `sh scripts/build.sh protrade` |
-| Build output directory | `dist/protrade` |
-| Root directory | (leave empty: the repository root) |
-| Build watch paths | `sites/protrade/*`, `shared/*`, `scripts/*` |
+| Setting | protrade.work | proapps.work |
+|---|---|---|
+| Pages project | `protrade-site` | `proapps-site` |
+| Production branch | `main` | `main` |
+| Build command | `sh scripts/build.sh protrade` | `sh scripts/build.sh proapps` |
+| Build output directory | `dist/protrade` | `dist/proapps` |
+| Root directory | (leave empty: the repository root) | (leave empty) |
+| Build watch paths | `sites/protrade/*`, `shared/*`, `scripts/*` | `sites/proapps/*`, `shared/*`, `scripts/*` |
 
 `sites/<name>/_headers` sets the security headers (only the site's own files may load) and caching.
+
+## ProApps page
+
+`sites/proapps/index.html`: one dark page (mockup C, 5 Dec): hero, facts, Our apps (ProTrade + TenantPro
+"Coming soon"), About, Contact (hello@proapps.work), `404.html`. Uses the ProTrade mark as the logo. Pictures in
+`sites/proapps/img/` are copies of ProTrade's (`desk-home`, `desk-money`, `estimate`, `snow`).
 
 ## ProTrade pages
 
