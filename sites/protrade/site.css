@@ -187,11 +187,13 @@ footer a:hover{color:var(--ink)}
 .gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .gcard{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
 .gcard:hover{box-shadow:0 18px 40px -20px rgba(0,0,0,.25);transform:translateY(-2px)}
-.gcard img{width:100%;height:240px;object-fit:cover;object-position:top;background:var(--bg);border-bottom:1px solid var(--line)}
-.gcard div{padding:20px 22px 22px}
-.gcard h3{margin:0 0 6px;font-size:19px}
-.gcard p{margin:0 0 10px;color:var(--muted);font-size:15px}
-.gcard small{color:var(--green-ink);font-weight:600;font-size:13px}
+.gimg{display:block;height:200px;overflow:hidden;background:linear-gradient(160deg,#eef7f1,#f4f4f6);border-bottom:1px solid var(--line);padding:22px 0 0;text-align:center}
+.gimg img{display:block;width:62%;max-width:220px;height:auto;margin:0 auto;border-radius:18px 18px 0 0;box-shadow:0 10px 30px -12px rgba(0,0,0,.28);opacity:.82;filter:saturate(.75);transition:opacity .18s ease,filter .18s ease,transform .18s ease;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.gcard:hover .gimg img{opacity:1;filter:none;transform:translateY(-3px)}
+.gcard div{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.gcard h3{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.gcard p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.gcard small{color:var(--green-ink);font-weight:600;font-size:13px;margin-top:auto}
 
 .soon{display:inline-block;vertical-align:middle;margin-left:6px;background:#FEF3C7;color:#92400E;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;letter-spacing:0;line-height:1.5;white-space:nowrap}
 h2 .soon{font-size:14px;vertical-align:.35em}
