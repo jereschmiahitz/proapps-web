@@ -10,4 +10,11 @@ mkdir -p "dist/$site"
 cp -R "sites/$site/." "dist/$site/"
 cp -R shared "dist/$site/shared"
 find "dist/$site" -name .gitkeep -delete
+# Add a version to the style and script links so browsers load a fresh copy after every change.
+for f in site.css site.js shared/base.css; do
+  [ -f "dist/$site/$f" ] || continue
+  v=$(cksum "dist/$site/$f" | cut -d' ' -f1)
+  find "dist/$site" -name '*.html' -exec sed -i.bak "s#\"/$f\"#\"/$f?v=$v\"#g" {} +
+done
+find "dist/$site" -name '*.html.bak' -delete
 echo "Built dist/$site"
