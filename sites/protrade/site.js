@@ -1,4 +1,4 @@
-// protrade.work: phone menu, Features tabs, monthly / yearly prices. No libraries.
+// protrade.work: phone menu, Features tabs, monthly / yearly prices, scroll reveals. No libraries.
 (function () {
   // Phone menu
   var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
@@ -39,7 +39,52 @@
       [].forEach.call(document.querySelectorAll('.amt[data-mo]'), function (a) {
         a.querySelector('b').textContent = a.getAttribute('data-' + k);
         var s = a.querySelector('span'); s.textContent = s.getAttribute('data-' + k);
+        a.classList.remove('flip'); void a.offsetWidth; a.classList.add('flip');
       });
     });
   });
+
+  // Scroll reveals: things below the first screen fade and slide up as they come into view.
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    var sel = '.row, .feat, .grid > .card, .tgrid > .trade, .plans > .plan, .gstep, .gcards > a, .addons > *, .cmp-wrap, .faq, .cta, .tgroup h2, section h2, .trades, .gtip, .tother .card';
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(document.querySelectorAll(sel), function (el) {
+      if (el.closest('.rv') || el.getBoundingClientRect().top < vh) return;
+      var sibs = [].filter.call(el.parentNode.children, function (x) { return x.matches(sel); });
+      var i = sibs.indexOf(el) % 3;
+      if (i > 0) el.style.setProperty('--rv-d', (i * 0.06) + 's');
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+
+  // Pricing compare table on phones: pick one plan at a time.
+  var cw = document.querySelector('.cmp-wrap');
+  if (cw) {
+    var heads = cw.querySelectorAll('thead th');
+    var pick = document.createElement('div');
+    pick.className = 'cmp-pick';
+    pick.setAttribute('role', 'group');
+    pick.setAttribute('aria-label', 'Show plan');
+    var showCol = function (c) {
+      cw.querySelectorAll('tr').forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (cell, i) { cell.classList.toggle('sel', i === c); });
+      });
+      pick.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', i + 1 === c ? 'true' : 'false'); });
+    };
+    for (var h = 1; h < heads.length; h++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = heads[h].textContent;
+      b.addEventListener('click', (function (c) { return function () { showCol(c); }; })(h));
+      pick.appendChild(b);
+    }
+    cw.parentNode.insertBefore(pick, cw);
+    cw.classList.add('one');
+    var popI = Array.prototype.indexOf.call(heads, cw.querySelector('thead .pop'));
+    showCol(popI > 0 ? popI : 1);
+  }
 })();
