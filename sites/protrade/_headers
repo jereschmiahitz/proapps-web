@@ -8,8 +8,15 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), geolocation=(), microphone=()
 
-# Fonts never change; pictures and styles are checked again after a day.
+# Fonts never change; pictures are checked again after a day.
+# Styles and scripts are checked every time (the build also adds ?v= to their links).
 /shared/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
   Cache-Control: public, max-age=86400
+/site.css
+  Cache-Control: public, max-age=0, must-revalidate
+/site.js
+  Cache-Control: public, max-age=0, must-revalidate
+/shared/base.css
+  Cache-Control: public, max-age=0, must-revalidate
