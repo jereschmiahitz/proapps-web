@@ -57,7 +57,7 @@ ul.ticks li::before{content:"✓";position:absolute;left:0;top:8px;width:20px;he
 /* Features: tabs on the left, the chosen one on the right */
 .feat{display:grid;grid-template-columns:300px 1fr;gap:40px;margin-top:44px;align-items:start}
 .tabs{display:flex;flex-direction:column;gap:6px}
-.tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 18px;border-radius:16px;font-weight:600;font-size:16px;color:var(--muted)}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;transition:background-color .16s ease,color .16s ease;padding:16px 18px;border-radius:16px;font-weight:600;font-size:16px;color:var(--muted)}
 .tabs button:hover{background:var(--bg);color:var(--ink)}
 .tabs button small{display:block;font-weight:400;font-size:14px;margin-top:3px;color:#8d8d99}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
@@ -205,8 +205,8 @@ h2 .soon{font-size:14px;vertical-align:.35em}
 /* Trades menu (computers and tablets) */
 .dd{position:relative;padding:22px 0;margin:-22px 0}
 .dd>a::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);margin-left:7px}
-.ddp{display:none;position:absolute;top:100%;left:-160px;width:min(860px,94vw);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -18px rgba(0,0,0,.22);padding:22px 24px 16px;grid-template-columns:repeat(4,1fr);gap:4px 22px;z-index:20}
-.dd:hover .ddp,.dd:focus-within .ddp{display:grid}
+.ddp{display:grid;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s;position:absolute;top:100%;left:-160px;width:min(860px,94vw);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -18px rgba(0,0,0,.22);padding:22px 24px 16px;grid-template-columns:repeat(4,1fr);gap:4px 22px;z-index:20}
+.dd:hover .ddp,.dd:focus-within .ddp{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .ddg{display:flex;flex-direction:column}
 .ddg b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:700}
 .ddg a{color:var(--ink);padding:6px 0;font-size:15px}
@@ -302,4 +302,40 @@ h2 .soon{font-size:14px;vertical-align:.35em}
   .cta-b{width:100%}.cta-b .btn{width:100%}
   .cta>.btn{width:100%}
   .cta{flex-direction:column;align-items:flex-start;padding:32px}
+}
+
+/* Motion: quick and light. Everything here switches off when the device asks for less motion. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s;animation-timing-function:ease}
+nav.top{view-transition-name:topbar}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+@keyframes pt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pt-fade{from{opacity:0}to{opacity:1}}
+@keyframes pt-pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.hero-text{animation:pt-in .45s cubic-bezier(.2,.7,.2,1) both}
+.devices{animation:pt-in .5s cubic-bezier(.2,.7,.2,1) .08s both}
+.toast.t1{animation:pt-pop .4s cubic-bezier(.2,.7,.2,1) .45s both}
+.toast.t2{animation:pt-pop .4s cubic-bezier(.2,.7,.2,1) .6s both}
+.phead .wrap>*{animation:pt-in .35s cubic-bezier(.2,.7,.2,1) both}
+.phead .wrap>*:nth-child(2){animation-delay:.04s}.phead .wrap>*:nth-child(3){animation-delay:.08s}.phead .wrap>*:nth-child(n+4){animation-delay:.12s}
+.panel:not([hidden]){animation:pt-in .24s cubic-bezier(.2,.7,.2,1)}
+.amt.flip b,.amt.flip span{animation:pt-fade .22s ease}
+.links.open{animation:pt-in .18s ease}
+.btn{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.97)}
+.jump a,.links a,.ddg a,.trade .tmore a,.more{transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.card,.trade,.plan{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+@media (hover:hover){
+  .trade:hover,.extras .card:hover,.gcards .card:hover{transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(0,0,0,.22)}
+  .plan:hover{transform:translateY(-3px)}
+}
+/* Sections slide up a little as they scroll into view (only things below the first screen; set by site.js). */
+.rv{opacity:0;transform:translateY(14px)}
+.rv.in{opacity:1;transform:none;transition:opacity .38s ease-out,transform .38s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rv-d,0s)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }

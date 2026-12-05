@@ -1,4 +1,4 @@
-// protrade.work: phone menu, Features tabs, monthly / yearly prices. No libraries.
+// protrade.work: phone menu, Features tabs, monthly / yearly prices, scroll reveals. No libraries.
 (function () {
   // Phone menu
   var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
@@ -39,7 +39,25 @@
       [].forEach.call(document.querySelectorAll('.amt[data-mo]'), function (a) {
         a.querySelector('b').textContent = a.getAttribute('data-' + k);
         var s = a.querySelector('span'); s.textContent = s.getAttribute('data-' + k);
+        a.classList.remove('flip'); void a.offsetWidth; a.classList.add('flip');
       });
     });
   });
+
+  // Scroll reveals: things below the first screen fade and slide up as they come into view.
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    var sel = '.row, .feat, .grid > .card, .tgrid > .trade, .plans > .plan, .gstep, .gcards > a, .addons > *, .cmp-wrap, .faq, .cta, .tgroup h2, section h2, .trades, .gtip, .tother .card';
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(document.querySelectorAll(sel), function (el) {
+      if (el.closest('.rv') || el.getBoundingClientRect().top < vh) return;
+      var sibs = [].filter.call(el.parentNode.children, function (x) { return x.matches(sel); });
+      var i = sibs.indexOf(el) % 3;
+      if (i > 0) el.style.setProperty('--rv-d', (i * 0.06) + 's');
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
 })();
