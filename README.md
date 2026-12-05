@@ -24,7 +24,7 @@ plain HTML, CSS and a little JavaScript.
 ## Deploying (Cloudflare Pages, like the app)
 
 Step by step for protrade.work, incl. moving the domain's DNS to Cloudflare: [docs/hosting-protrade-site.md](docs/hosting-protrade-site.md).
-For proapps.work (incl. hello@proapps.work email forwarding): [docs/hosting-proapps-site.md](docs/hosting-proapps-site.md).
+For proapps.work (incl. info@proapps.work email forwarding): [docs/hosting-proapps-site.md](docs/hosting-proapps-site.md).
 
 One Pages project per site, connected to this repository:
 
@@ -42,7 +42,7 @@ One Pages project per site, connected to this repository:
 ## ProApps page
 
 `sites/proapps/index.html`: one dark page (mockup C, 5 Dec): hero, facts, Our apps (ProTrade + TenantPro with its orange logo
-"Coming soon"), About, Contact (hello@proapps.work), `404.html`. Uses the ProTrade mark as the logo. Pictures in
+"Coming soon"), About, Contact (info@proapps.work), `404.html`. Uses the ProTrade mark as the logo. Pictures in
 `sites/proapps/img/` are copies of ProTrade's (`desk-home`, `desk-money`, `estimate`, `snow`).
 
 ## ProTrade pages

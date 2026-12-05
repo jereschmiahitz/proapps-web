@@ -48,15 +48,15 @@ Have open: **dash.cloudflare.com** (same account as the app and protrade.work) a
 5. Once step B says **Active**: project **Custom domains** → **Set up a custom domain** → `proapps.work` →
    **Activate domain**. Then add `www.proapps.work` the same way. Cloudflare adds both records itself.
 
-## D. Email: hello@proapps.work (5 min)
+## D. Email: info@proapps.work (5 min)
 
-The site shows **hello@proapps.work**. Cloudflare Email Routing (free) forwards it to an inbox you already
-read, for example info@protrade.work. You can't send *from* hello@ this way; reply from your own inbox.
+The site shows **info@proapps.work**. Cloudflare Email Routing (free) forwards it to an inbox you already
+read, for example info@protrade.work. You can't send *from* info@ this way; reply from your own inbox.
 (If you later want a real proapps.work mailbox, use Namecheap Private Email instead and skip this step:
 the two can't be used together.)
 
 1. Cloudflare → proapps.work → **Email** → **Email Routing** → **Get started**.
-2. **Custom address:** `hello`, **Action:** Send to an email, **Destination:** your inbox
+2. **Custom address:** `info`, **Action:** Send to an email, **Destination:** your inbox
    (e.g. `info@protrade.work`). Save.
 3. Cloudflare emails that inbox a link: **Verify email address**.
 4. **Add records and enable**: yes. (If an old Namecheap `MX` or `v=spf1` record is in the way, delete it and try again.)
@@ -66,7 +66,7 @@ the two can't be used together.)
 
 1. Open **https://proapps.work** on your phone and computer: the dark ProApps homepage.
 2. Open **www.proapps.work**: the same site.
-3. Send a test email to hello@proapps.work from another account; it should arrive in your inbox.
+3. Send a test email to info@proapps.work from another account; it should arrive in your inbox.
 4. Tell me, and I'll check the security settings from here.
 
 protrade.work, app.protrade.work and their email aren't touched by any of this.
