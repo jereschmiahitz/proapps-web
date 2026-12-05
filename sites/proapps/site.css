@@ -66,7 +66,6 @@ h2{font-size:42px;letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
 .app.main .ph{position:absolute;left:-30px;top:150px;width:150px;border-width:6px;border-radius:24px}
 .icon{width:56px;height:56px;border-radius:16px;background:#000;border:1px solid var(--dl);display:grid;place-items:center}
 .icon img{width:34px}
-.icon.tp{background:linear-gradient(135deg,#1f3b2a,#0f2017);border-color:#2b4a36}
 .app h3{font-size:30px;margin:18px 0 6px;letter-spacing:-.02em}
 .app p{color:var(--dm);font-size:17px;margin:14px 0 22px}
 .tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--gs);color:var(--g)}
@@ -140,3 +139,12 @@ footer a:hover{color:#fff}
   .contact{flex-direction:column;align-items:flex-start;padding:32px}
   .contact .btn{width:100%}
 }
+
+/* TenantPro (orange brand, from its logo) */
+.icon.tp{background:#ff6d00;border-color:#ff6d00}
+.icon.tp img{width:36px}
+.app.next{background:linear-gradient(180deg,var(--d2),#1c130b)}
+.app.next .tag.soon{background:rgba(255,109,0,.16);color:#ff9a4d}
+ul.ticks{list-style:none;padding:0;margin:-8px 0 24px}
+ul.ticks li{padding:6px 0 6px 30px;position:relative;font-size:15px;color:#d6d6dd}
+ul.ticks li::before{content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:99px;background:rgba(255,109,0,.16);color:#ff9a4d;font-size:12px;display:grid;place-items:center;font-weight:800}

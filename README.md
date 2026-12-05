@@ -41,7 +41,7 @@ One Pages project per site, connected to this repository:
 
 ## ProApps page
 
-`sites/proapps/index.html`: one dark page (mockup C, 5 Dec): hero, facts, Our apps (ProTrade + TenantPro
+`sites/proapps/index.html`: one dark page (mockup C, 5 Dec): hero, facts, Our apps (ProTrade + TenantPro with its orange logo
 "Coming soon"), About, Contact (hello@proapps.work), `404.html`. Uses the ProTrade mark as the logo. Pictures in
 `sites/proapps/img/` are copies of ProTrade's (`desk-home`, `desk-money`, `estimate`, `snow`).
 
