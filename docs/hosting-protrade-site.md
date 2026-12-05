@@ -1,7 +1,7 @@
 # Putting protrade.work online (Cloudflare Pages, about 45 minutes)
 
 The marketing website lives in this repository (`sites/protrade/`). These steps put it online at
-**https://protrade.work** (and **www.protrade.work**, which forwards to it). The app at
+**https://protrade.work** (and **www.protrade.work**). The app at
 app.protrade.work keeps working the whole time.
 
 **Why the domain's DNS moves to Cloudflare:** Cloudflare can serve a bare domain like `protrade.work`
@@ -109,23 +109,30 @@ same thing up in Cloudflare (free):
 Either way, Resend keeps sending app emails from no-reply@protrade.work: its records live on `send` and
 `resend._domainkey`, which neither of these touches.
 
-## F. Send www to the main address (5 min)
+## F. www.protrade.work
 
-1. Cloudflare → protrade.work → **DNS** → **Add record**: Type `A`, Name `www`, IPv4 `192.0.2.1`,
-   **Proxied** (orange cloud). Save. (That address is a placeholder; Cloudflare answers before it's used.)
-2. Cloudflare dashboard (account level, left menu) → **Bulk Redirects** → **Create Bulk Redirect List**:
+The simplest way, and what's set up now: in the Pages project → **Custom domains**, add `www.protrade.work`
+as a second domain next to `protrade.work`. Cloudflare adds the `www` record itself, and both addresses show
+the site.
+
+Optional, a little better for Google: make www forward to the main address, so there's only one address.
+Keep the www custom domain and its record, then:
+
+1. Cloudflare dashboard (account level, left menu) → **Bulk Redirects** → **Create Bulk Redirect List**:
    name `www_to_apex`, content type **Redirect**. Add a URL redirect:
    - **Source URL:** `www.protrade.work`
    - **Target URL:** `https://protrade.work`
    - **Status:** 301
    - Edit parameters: tick **Preserve query string**, **Subpath matching**, **Preserve path suffix**,
      **Include subdomains**
-3. **Create Bulk Redirect Rule**, choose the list `www_to_apex`, **Save and Deploy**.
+2. **Create Bulk Redirect Rule**, choose the list `www_to_apex`, **Save and Deploy**.
+
+(Without a www record at all, you'd add one first: Type `A`, Name `www`, IPv4 `192.0.2.1`, Proxied.)
 
 ## G. Check
 
 1. Open **https://protrade.work** on your phone and computer: the homepage with the computer and phone pictures.
-2. Open **www.protrade.work**: it should land on protrade.work.
+2. Open **www.protrade.work**: it shows the site (or lands on protrade.work if you did the optional redirect).
 3. Open **https://app.protrade.work**: the app works as before. Log in once to be sure.
 4. Email your protrade.work address (step E) and have the app send you something (e.g. Forgot my password) to
    check Resend.
