@@ -1,7 +1,7 @@
 # Putting protrade.work online (Cloudflare Pages, about 45 minutes)
 
 The marketing website lives in this repository (`sites/protrade/`). These steps put it online at
-**https://protrade.work** (and **www.protrade.work**, which forwards to it). The app at
+**https://protrade.work** (and **www.protrade.work**). The app at
 app.protrade.work keeps working the whole time.
 
 **Why the domain's DNS moves to Cloudflare:** Cloudflare can serve a bare domain like `protrade.work`
@@ -14,7 +14,8 @@ Have open: **dash.cloudflare.com** (same account as the app) and **Namecheap**.
 ## A. Write down what's there now (3 min)
 
 1. Namecheap: **Domain List**, **Manage** next to protrade.work, **Advanced DNS**.
-2. Take a screenshot of the **Host Records** list and the **Mail Settings** section.
+2. Take a screenshot of the **Host Records** list and the **Mail Settings** section (it says either
+   **Private Email** or **Email Forwarding**).
    You'll compare with it in step B4. Leave this tab open.
 
 ## B. Add protrade.work to Cloudflare (10 min)
@@ -28,9 +29,30 @@ Have open: **dash.cloudflare.com** (same account as the app) and **Namecheap**.
    - every **TXT** and **MX** record from Resend (names like `resend._domainkey`, `send`, `_dmarc`)
    - anything else you see at Namecheap except the URL redirect / parking records.
    For the TXT and MX records, the cloud icon is grey ("DNS only"); that's right. Leave `app` as it is.
-5. **Don't** copy Namecheap's email forwarding records (MX `eforward1…5.registrar-servers.com` and a TXT
-   starting `v=spf1 include:spf.efwd.registrar-servers.com`). If Cloudflare copied them, delete them with the
-   trash icon. Step E replaces them.
+5. **Your email records.** Look at **Mail Settings** in your screenshot from A2:
+   - **Private Email** (a real mailbox you log in to at privateemail.com): Cloudflare must have **all** of these.
+     Add any that are missing with **Add record** (cloud icon grey, "DNS only"):
+
+     | Type | Name | Value | Priority |
+     |---|---|---|---|
+     | MX | `@` | `mx1.privateemail.com` | 10 |
+     | MX | `@` | `mx2.privateemail.com` | 10 |
+     | TXT | `@` | `v=spf1 include:spf.privateemail.com ~all` | |
+     | TXT | `privateemail._domainkey` (older mailboxes: `default._domainkey`) | the long DKIM value (see below) | |
+     | CNAME | `mail` | `privateemail.com` | |
+     | CNAME | `autodiscover` | `privateemail.com` | |
+     | CNAME | `autoconfig` | `privateemail.com` | |
+
+     The **DKIM value** is the long text starting `v=DKIM1`. With Private Email turned on in Mail Settings,
+     Namecheap often doesn't list it under Host Records, so Cloudflare's scan can miss it. Get it from the
+     Private Email dashboard: Namecheap → **Private Email** → **Manage** → **DKIM** (copy the record name and value).
+     Without it, mail you send may land in spam.
+     **Only one `v=spf1` TXT record at `@`.** If Cloudflare shows two (for example an old email-forwarding one),
+     keep the Private Email one and delete the other. Resend doesn't need anything here: its SPF lives on `send`.
+     Only one `_dmarc` TXT record too; if there are two, keep the one you see at Namecheap now.
+   - **Email Forwarding** (no mailbox, mail just forwards to another inbox): **don't** copy Namecheap's
+     forwarding records (MX `eforward1…5.registrar-servers.com` and a TXT starting
+     `v=spf1 include:spf.efwd.registrar-servers.com`); delete them if Cloudflare copied them. Step E replaces them.
 6. Continue. Cloudflare shows **two nameservers** (like `ada.ns.cloudflare.com` and `bob.ns.cloudflare.com`).
    Keep this page open.
 
@@ -65,10 +87,17 @@ Have open: **dash.cloudflare.com** (same account as the app) and **Namecheap**.
 5. Once step C says **Active**: project **Custom domains** → **Set up a custom domain** → `protrade.work` →
    **Activate domain**. Cloudflare adds the record itself. The certificate takes a few minutes.
 
-## E. Keep support@protrade.work forwarding (5 min)
+## E. Check your email still works (5 min)
 
-Namecheap's email forwarding stops once Cloudflare runs the DNS, so set the same thing up in Cloudflare
-(free):
+**If you use Private Email:** nothing to set up. **Don't turn on Cloudflare Email Routing**: it replaces the MX
+records with Cloudflare's, and Private Email would stop receiving mail (the two can't be used together).
+Your mail is info@protrade.work (a Private Email mailbox) with support@ as an alias that lands in it. Both stay
+exactly as they are: the alias lives inside Private Email, not in DNS, so moving the DNS doesn't touch it.
+Once step C says **Active**, send a test email to info@ and one to support@ from another account (both should
+arrive in the info@ inbox), then reply from Private Email to check sending works too.
+
+**If you used Namecheap Email Forwarding instead** (no mailbox), it stops once Cloudflare runs the DNS, so set the
+same thing up in Cloudflare (free):
 
 1. Cloudflare → protrade.work → **Email** → **Email Routing** → **Get started**.
 2. **Custom address:** `support`, **Action:** Send to an email, **Destination:** your own inbox. Save.
@@ -77,28 +106,35 @@ Namecheap's email forwarding stops once Cloudflare runs the DNS, so set the same
    of Namecheap's old forwarding records from B5: delete it and try again.)
 5. Send a test email to support@protrade.work from another address. It should arrive in your inbox.
 
-Resend keeps sending app emails from no-reply@protrade.work: its records live on `send` and
-`resend._domainkey`, which Email Routing doesn't touch.
+Either way, Resend keeps sending app emails from no-reply@protrade.work: its records live on `send` and
+`resend._domainkey`, which neither of these touches.
 
-## F. Send www to the main address (5 min)
+## F. www.protrade.work
 
-1. Cloudflare → protrade.work → **DNS** → **Add record**: Type `A`, Name `www`, IPv4 `192.0.2.1`,
-   **Proxied** (orange cloud). Save. (That address is a placeholder; Cloudflare answers before it's used.)
-2. Cloudflare dashboard (account level, left menu) → **Bulk Redirects** → **Create Bulk Redirect List**:
+The simplest way, and what's set up now: in the Pages project → **Custom domains**, add `www.protrade.work`
+as a second domain next to `protrade.work`. Cloudflare adds the `www` record itself, and both addresses show
+the site.
+
+Optional, a little better for Google: make www forward to the main address, so there's only one address.
+Keep the www custom domain and its record, then:
+
+1. Cloudflare dashboard (account level, left menu) → **Bulk Redirects** → **Create Bulk Redirect List**:
    name `www_to_apex`, content type **Redirect**. Add a URL redirect:
    - **Source URL:** `www.protrade.work`
    - **Target URL:** `https://protrade.work`
    - **Status:** 301
    - Edit parameters: tick **Preserve query string**, **Subpath matching**, **Preserve path suffix**,
      **Include subdomains**
-3. **Create Bulk Redirect Rule**, choose the list `www_to_apex`, **Save and Deploy**.
+2. **Create Bulk Redirect Rule**, choose the list `www_to_apex`, **Save and Deploy**.
+
+(Without a www record at all, you'd add one first: Type `A`, Name `www`, IPv4 `192.0.2.1`, Proxied.)
 
 ## G. Check
 
 1. Open **https://protrade.work** on your phone and computer: the homepage with the computer and phone pictures.
-2. Open **www.protrade.work**: it should land on protrade.work.
+2. Open **www.protrade.work**: it shows the site (or lands on protrade.work if you did the optional redirect).
 3. Open **https://app.protrade.work**: the app works as before. Log in once to be sure.
-4. Email support@protrade.work (step E5) and have the app send you something (e.g. Forgot my password) to
+4. Email your protrade.work address (step E) and have the app send you something (e.g. Forgot my password) to
    check Resend.
 5. Tell me, and I'll check the security settings from here.
 
